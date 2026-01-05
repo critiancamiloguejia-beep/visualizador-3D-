@@ -1,0 +1,44 @@
+{
+  "campus": "UDENAR",
+  "version": "1.2",
+  "edificios": [
+    {
+      "id": "edificio_verde",
+      "nombre": "Bloque Administrativo",
+      "descripcion": "Rectoría y administración central",
+      "color": "#00aa55",
+      "pisos": 5,
+      "posicion": { "x": -15, "y": 0, "z": 0 },
+      "dimensiones": { "ancho": 12, "profundidad": 8 },
+      "puertas": [
+        {
+          "id": "puerta_principal",
+          "nombre": "Entrada Principal",
+          "posicion": { "x": 0, "y": 1.5, "z": 4.2 },
+          "dimensiones": { "ancho": 2.5, "alto": 3.2, "profundo": 0.3 },
+          "color": "#8B4513",
+          "tipo": "entrada"
+        }
+      ]
+    },
+    {
+      "id": "edificio_blanco", 
+      "nombre": "Facultad de Ingeniería",
+      "descripcion": "Ingenierías y laboratorios tecnológicos",
+      "color": "#ffffff",
+      "pisos": 4,
+      "posicion": { "x": 15, "y": 0, "z": -10 },
+      "dimensiones": { "ancho": 15, "profundidad": 10 },
+      "puertas": [
+        {
+          "id": "puerta_ingenieria",
+          "nombre": "Entrada Principal",
+          "posicion": { "x": 0, "y": 1.5, "z": 5.1 },
+          "dimensiones": { "ancho": 3, "alto": 3.5, "profundo": 0.3 },
+          "color": "#8B4513",
+          "tipo": "entrada"
+        }
+      ]
+    }
+  ]
+}

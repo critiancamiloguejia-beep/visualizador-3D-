@@ -1,0 +1,11 @@
+{
+  "name": "campus3d-udenar",
+  "version": "1.0.0",
+  "description": "Visualizador 3D profesional de la Universidad de Nariño",
+  "main": "script.js",
+  "scripts": {
+    "start": "echo 'Abre index.html en tu navegador'"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

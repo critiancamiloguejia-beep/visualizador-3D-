@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CAMPUS UDENAR 3D - Versión Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- PÁGINA DE LOGIN (visible inicialmente) -->
+<div id="pagina-login" style="display: flex; justify-content: center; align-items: center; height: 100vh; background: linear-gradient(135deg, #001122 0%, #003344 100%); font-family: Arial, sans-serif;">
+
+    <div id="contenedor-login" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 350px; text-align: center;">
+
+        <!-- LOGIN -->
+        <div id="formulario-login">
+
+            <h2 style="color: #2E7D32; margin-bottom: 30px;">🏛️ Campus Udenar 3D</h2>
+            <h3 style="color: #333; margin-bottom: 25px;">🔐 Iniciar Sesión</h3>
+
+            <div id="mensaje-error" style="color: #d32f2f; background: #ffebee; padding: 10px; border-radius: 5px; margin-bottom: 15px; display: none;"></div>
+
+            <input type="email" id="input-email" placeholder="Correo electrónico"
+                   style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+
+            <input type="password" id="input-password" placeholder="Contraseña"
+                   style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+
+            <button id="btn-iniciar-sesion"
+                    style="width: 100%; padding: 14px; margin: 15px 0; background: #2E7D32; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold;">
+                🚀 Iniciar Sesión
+            </button>
+
+            <div style="margin: 20px 0; color: #666; font-size: 14px;">
+                <a href="#" id="btn-olvide-contrasena" style="color: #2196F3; text-decoration: none;">
+                    ¿Olvidaste tu contraseña?
+                </a>
+            </div>
+
+            <div style="border-top: 1px solid #eee; padding-top: 20px; margin-top: 20px;">
+                <p style="color: #666; margin-bottom: 15px;">¿No tienes cuenta?</p>
+
+                <button id="btn-mostrar-registro"
+                        style="width: 100%; padding: 12px; background: #f5f5f5; color: #333; border: 1px solid #ddd; border-radius: 5px; font-size: 15px; cursor: pointer;">
+                    📝 Crear Cuenta Nueva
+                </button>
+            </div>
+
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee;">
+                <p style="color: #666; margin-bottom: 10px; font-size: 14px;">¿Solo quieres explorar?</p>
+
+                <button id="btn-invitado"
+                        style="width: 100%; padding: 12px; background: #FF9800; color: white; border: none; border-radius: 5px; font-size: 15px; cursor: pointer;">
+                    👀 Entrar como Invitado
+                </button>
+            </div>
+
+        </div>
+
+        <!-- REGISTRO -->
+        <div id="formulario-registro" style="display: none;">
+
+            <h2 style="color: #2E7D32; margin-bottom: 30px;">🏛️ Campus Udenar 3D</h2>
+            <h3 style="color: #333; margin-bottom: 25px;">📝 Crear Cuenta</h3>
+
+            <div id="mensaje-registro" style="color: #d32f2f; background: #ffebee; padding: 10px; border-radius: 5px; margin-bottom: 15px; display: none;"></div>
+
+            <input type="text" id="input-nombre" placeholder="Nombre completo"
+                   style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+
+            <input type="email" id="input-email-registro" placeholder="Correo electrónico"
+                   style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+
+            <input type="password" id="input-password-registro" placeholder="Contraseña (mín. 6 caracteres)"
+                   style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+
+            <input type="password" id="input-confirmar-password" placeholder="Confirmar contraseña"
+                   style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+
+            <button id="btn-crear-cuenta"
+                    style="width: 100%; padding: 14px; margin: 15px 0; background: #2196F3; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold;">
+                ✅ Crear Cuenta
+            </button>
+
+            <button id="btn-volver-login"
+                    style="width: 100%; padding: 12px; margin: 10px 0; background: #f5f5f5; color: #333; border: 1px solid #ddd; border-radius: 5px; font-size: 15px; cursor: pointer;">
+                ↩️ Volver al Login
+            </button>
+
+        </div>
+
+        <!-- RECUPERACIÓN -->
+        <div id="formulario-recuperacion" style="display: none;">
+
+            <h2 style="color: #2E7D32; margin-bottom: 30px;">🏛️ Campus Udenar 3D</h2>
+            <h3 style="color: #333; margin-bottom: 25px;">🔑 Recuperar Contraseña</h3>
+
+            <div id="mensaje-recuperacion" style="color: #2E7D32; background: #e8f5e9; padding: 10px; border-radius: 5px; margin-bottom: 15px; display: none;"></div>
+
+            <input type="email" id="input-email-recuperacion" placeholder="Correo electrónico"
+                   style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
+
+            <button id="btn-enviar-recuperacion"
+                    style="width: 100%; padding: 14px; margin: 15px 0; background: #FF9800; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold;">
+                📧 Enviar Enlace de Recuperación
+            </button>
+
+            <button id="btn-volver-login-recuperacion"
+                    style="width: 100%; padding: 12px; margin: 10px 0; background: #f5f5f5; color: #333; border: 1px solid #ddd; border-radius: 5px; font-size: 15px; cursor: pointer;">
+                ↩️ Volver al Login
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div id="contenedor-principal" style="display: none;">
+    <div id="estado">SISTEMA UDENAR 3D</div>
+    <div id="visor3D"></div>
+    <div id="panel-lateral"></div>
+</div>
+
+<!-- PANEL DE INFORMACIÓN -->
+<div id="panel-info">
+    <h2>🏫 CAMPUS UDENAR 3D</h2>
+    <p><strong>Versión:</strong> Profesional Mejorada</p>
+    <p><strong>Estado:</strong> <span id="texto-estado">Cargando...</span></p>
+
+    <div class="explicacion">
+        ✅ <strong>Sistema optimizado:</strong> Datos externos + renderizado profesional
+    </div>
+
+    <h3>🏢 Edificios del Campus</h3>
+    <div id="lista-edificios"></div>
+</div>
+
+<!-- INDICADOR DE ESTADO -->
+<div id="estado">✅ THREE.JS CARGADO</div>
+
+<!-- PANEL DE CONTROLES -->
+<div id="controles">
+    <h3>🔄 Controles Activos</h3>
+    <p><strong>Navegación:</strong> OrbitControls profesionales</p>
+    <p><strong>Renderizado:</strong> WebGL con antialiasing</p>
+    <p><strong>Sombras:</strong> Activadas para realismo</p>
+    <p><strong>Interactividad:</strong> Clicks en edificios</p>
+</div>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+
+<!-- Código -->
+<script src="script-modular.js"></script>
+
+</body>
+</html>
